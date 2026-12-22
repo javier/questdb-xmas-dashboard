@@ -78,13 +78,73 @@ While `replay` is `true`, the countdown ticks in real time from
 `simulated_now`, and the map replays the wave of cities that have already
 reached midnight by then, starting at Kiritimati, on a 30 second loop.
 
-## Recording a clip
+## How the video was made
+
+The clip at the top was recorded from the live dashboard by JavaScript running
+in the page, with no screen recorder, video editor or post-processing.
+
+1. **Find the charts.** Each panel is an Apache ECharts canvas inside a React
+   app. ECharts isn't exposed globally, so the script reaches each chart
+   instance through React's internal state (`__reactFiber$...` on the chart's
+   DOM node).
+2. **Redraw the dashboard on a hidden canvas.** Every frame paints the full
+   dashboard (2063x1568) onto a 1576x1200 canvas. Panel backgrounds, titles and
+   icons come from the DOM, read once. The countdown text is read live from the
+   DOM. Charts in the wide shot are copied from the on-screen canvases; for
+   close-ups they are re-rendered at 1.75x so they stay sharp when zoomed:
+
+   ```js
+   chart.getZr().painter.getRenderedCanvas({ pixelRatio: 1.75 })
+   ```
+
+3. **Move a virtual camera.** A camera is a centre point plus a width, eased
+   between keyframes:
+
+   | Time | Shot |
+   |------|------|
+   | 0 to 8.2 s | Full dashboard, still |
+   | 9.2 to 10.3 s | Order book tree and countdown |
+   | 11.4 to 14.7 s | 2027 calendar and world map |
+   | 15.8 to 18.3 s | Candlesticks, slow pan following the price |
+   | 19.4 s to end | Full dashboard |
+
+4. **Sync with the data.** The animations follow the wall clock, so the start
+   can be planned. The candle replay restarts when epoch seconds % 11 = 0, and
+   the map wave when epoch seconds % 35 = 0. The final take started when
+   epoch % 11 = 0 and epoch % 35 = 9, so the candle chart is empty at 0 s and
+   new cities light up while the camera is on the map. That alignment comes
+   round every 385 s.
+5. **Encode in the browser** with `MediaRecorder`, pushing frames by hand:
+
+   ```js
+   const stream = canvas.captureStream(0);
+   const track = stream.getVideoTracks()[0];
+   const recorder = new MediaRecorder(stream, {
+     mimeType: 'video/mp4;codecs=avc1.64002A', // H.264
+     videoBitsPerSecond: 16e6
+   });
+   // on each requestAnimationFrame: draw the frame, then
+   track.requestFrame();
+   ```
+
+   The result is saved as a normal browser download.
+6. **Check the take.** Log the gap between frames to catch stutter (anything
+   over 40 ms), then seek through the video and review key frames side by side.
+
+Limitations: the tab must stay visible, because Chrome throttles hidden tabs.
+Steps 1 and 2 rely on React and ECharts internals, which can change between
+console versions. The layout is read once, so don't scroll or resize during a
+take.
+
+### The simple way
+
+A screen recording works too, without the camera moves:
 
 1. Open the notebook in preview mode, make the browser full screen and wait a
    few seconds for the charts to settle.
-2. Record about 35 seconds of screen (on macOS, Cmd+Shift+5). That covers one
-   full map wave and three loops of the candle replay.
-3. Convert the recording to an MP4 that social networks accept:
+2. Record about 35 seconds (on macOS, Cmd+Shift+5). That covers one full map
+   wave and three loops of the candle replay.
+3. Convert it to an MP4 that social networks accept:
 
    ```bash
    ffmpeg -i recording.mov -vf "fps=30,scale=1920:-2" -c:v libx264 -pix_fmt yuv420p \
