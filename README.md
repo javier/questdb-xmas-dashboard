@@ -1,5 +1,9 @@
 # QuestDB Happy New Year Dashboard 🎄🎆
 
+![The dashboard counting down to 2027](docs/preview.gif)
+
+[Watch the full-quality video](docs/happy-new-year-2027.mp4)
+
 A festive dashboard for New Year's Eve, built as a notebook in the
 [QuestDB](https://questdb.com) Web Console. Every chart is a SQL query on
 QuestDB 10.4, the order book Christmas tree, the twinkling lights and the
