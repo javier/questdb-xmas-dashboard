@@ -76,7 +76,16 @@ Variables popover:
 
 While `replay` is `true`, the countdown ticks in real time from
 `simulated_now`, and the map replays the wave of cities that have already
-reached midnight by then, starting at Kiritimati, on a 30 second loop.
+reached midnight by then, starting at Kiritimati, on a 30 second loop. The
+countdown loops every hour, so with the defaults it always reads 07:xx:xx:
+the minutes and seconds tick, the hour stays put. That is intended, since it
+shows what the dashboard looks like at the posting time.
+
+### Watching it live on New Year's Eve
+
+Set `replay` to `false` and `simulated_now` to `now()`. The countdown, the
+gauge and the map then follow the real clock, all the way to midnight in
+`tz`, and the candle chart shows the whole hour.
 
 ## How the video was made
 
@@ -134,6 +143,32 @@ in the page, with no screen recorder, video editor or post-processing.
 6. **Check the take.** Log the gap between frames to catch stutter (anything
    over 40 ms), then seek through the video and review key frames side by side.
 
+### Record your own take
+
+[`scripts/record-dashboard.js`](scripts/record-dashboard.js) puts those steps
+together in one file:
+
+1. Open the dashboard in Chrome, full screen and in preview mode.
+2. Paste the script into the DevTools console.
+3. Optionally run `dashboardRecorder.preview(10)` to see the framing at 10 s
+   (`dashboardRecorder.closePreview()` closes it).
+4. Run `dashboardRecorder.record()`. It waits for the next aligned start,
+   records, and downloads `dashboard.mp4`. `dashboardRecorder.cancel()` stops
+   it.
+
+The wait can take up to about 6.5 minutes, because the candle and map cycles
+only line up every 385 s. To start sooner, loosen `isGoodStart` near the top
+of the script: `epoch % 11 === 0` alone keeps the empty-chart start and
+ignores the map.
+
+It is example code for this dashboard. The camera positions assume a
+dashboard of about 2063x1568, the start rule assumes `replay_seconds` is 6
+(a 6 s replay plus the 5 s hold), and it finds the dashboard by the console's
+`GridScroll` and `CellWrapper` class names. To adapt it, edit `CONFIG`
+(size, bitrate, duration, file name), `HEADLINE` and `CANDLES` (the charts it
+watches), `isGoodStart` and `buildKeyframes()` (the camera moves; keep only
+the first and last keyframes for a static video).
+
 Limitations: the tab must stay visible, because Chrome throttles hidden tabs.
 Steps 1 and 2 rely on React and ECharts internals, which can change between
 console versions. The layout is read once, so don't scroll or resize during a
@@ -171,6 +206,8 @@ docker-compose.yml   QuestDB 10.4 with a named volume
 setup.sh             Creates the nye_ tables through the REST API
 sql/                 One statement per file, run in order by setup.sh
 notebook/            The Web Console notebook to import
+scripts/             The in-browser recorder used for the video
+docs/                Preview GIF and video
 ```
 
 ## License
