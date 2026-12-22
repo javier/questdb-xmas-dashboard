@@ -1,0 +1,924 @@
+{
+  "formatName": "dexie",
+  "formatVersion": 1,
+  "data": {
+    "databaseName": "web-console",
+    "databaseVersion": 9,
+    "tables": [
+      {
+        "name": "buffers",
+        "schema": "++id,label,position,archived,archivedAt",
+        "rowCount": 1
+      }
+    ],
+    "data": [
+      {
+        "tableName": "buffers",
+        "inbound": true,
+        "rows": [
+          {
+            "label": "Happy New Year 2027 🎆",
+            "editorViewState": 0,
+            "metricsViewState": 0,
+            "notebookViewState": {
+              "cells": [
+                {
+                  "id": "8b0417f3-bae7-4f3d-a1be-e11ae95f502c",
+                  "position": 0,
+                  "value": "WITH g AS (\n  SELECT (x - 1) / 79 AS row, (x - 1) % 79 AS col FROM long_sequence(553)\n), b AS (\n  SELECT row, col, substring(CASE row WHEN 0 THEN '#...#..###..####..####..#...#.....#...#.#####.#...#.....#...#.#####..###..####.' WHEN 1 THEN '#...#.#...#.#...#.#...#.#...#.....##..#.#.....#...#.....#...#.#.....#...#.#...#' WHEN 2 THEN '#...#.#...#.#...#.#...#..#.#......#.#.#.#.....#...#......#.#..#.....#...#.#...#' WHEN 3 THEN '#####.#####.####..####....#.......#..##.####..#.#.#.......#...####..#####.####.' WHEN 4 THEN '#...#.#...#.#.....#.......#.......#...#.#.....#.#.#.......#...#.....#...#.#.#..' WHEN 5 THEN '#...#.#...#.#.....#.......#.......#...#.#.....##.##.......#...#.....#...#.#..#.' ELSE '#...#.#...#.#.....#.......#.......#...#.#####.#...#.......#...#####.#...#.#...#' END, (col + 1)::int, 1) = '#' AS lit FROM g\n)\nSELECT col AS x, 6 - row AS y,\n  CASE WHEN lit AND rnd_double() < 0.93 THEN rnd_int(0, 2, 0) ELSE 3 END AS c\nFROM b",
+                  "name": "Thank you for building with us in 2026 · every chart here is SQL on QuestDB 10.4 · simulated data",
+                  "paneView": "result",
+                  "mode": "draw",
+                  "chartConfig": {
+                    "queries": [],
+                    "fitXAxisToData": false,
+                    "custom": {
+                      "option": {
+                        "tooltip": {
+                          "show": false
+                        },
+                        "dataset": [
+                          {
+                            "id": "b0",
+                            "fromDatasetId": "q0",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "c",
+                                "=": 0
+                              }
+                            }
+                          },
+                          {
+                            "id": "b1",
+                            "fromDatasetId": "q0",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "c",
+                                "=": 1
+                              }
+                            }
+                          },
+                          {
+                            "id": "b2",
+                            "fromDatasetId": "q0",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "c",
+                                "=": 2
+                              }
+                            }
+                          },
+                          {
+                            "id": "off",
+                            "fromDatasetId": "q0",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "c",
+                                "=": 3
+                              }
+                            }
+                          }
+                        ],
+                        "xAxis": {
+                          "type": "value",
+                          "min": -1,
+                          "max": 79,
+                          "show": false
+                        },
+                        "yAxis": {
+                          "type": "value",
+                          "min": -1,
+                          "max": 7,
+                          "show": false
+                        },
+                        "series": [
+                          {
+                            "type": "scatter",
+                            "name": "off",
+                            "datasetId": "off",
+                            "encode": {
+                              "x": "x",
+                              "y": "y"
+                            },
+                            "symbolSize": 5,
+                            "itemStyle": {
+                              "color": "$olive:0.15"
+                            }
+                          },
+                          {
+                            "type": "scatter",
+                            "name": "red",
+                            "datasetId": "b0",
+                            "encode": {
+                              "x": "x",
+                              "y": "y"
+                            },
+                            "symbolSize": 10,
+                            "itemStyle": {
+                              "color": "$red"
+                            }
+                          },
+                          {
+                            "type": "scatter",
+                            "name": "green",
+                            "datasetId": "b1",
+                            "encode": {
+                              "x": "x",
+                              "y": "y"
+                            },
+                            "symbolSize": 10,
+                            "itemStyle": {
+                              "color": "$green"
+                            }
+                          },
+                          {
+                            "type": "scatter",
+                            "name": "gold",
+                            "datasetId": "b2",
+                            "encode": {
+                              "x": "x",
+                              "y": "y"
+                            },
+                            "symbolSize": 10,
+                            "itemStyle": {
+                              "color": "$amber"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "autoRefresh": "1s",
+                  "bottomHeight": 130,
+                  "bottomResized": true,
+                  "result": 0,
+                  "lastRunStatus": 0,
+                  "lastRunError": 0
+                },
+                {
+                  "id": "976f6690-9cf0-477b-8b25-4073cd7be9c9",
+                  "position": 1,
+                  "value": "DECLARE @live_clock := CASE WHEN @replay THEN dateadd('s', ((now()::long / 1000000) % 3600)::int, @simulated_now) ELSE @simulated_now END\nSELECT 'Until 2027 (' || replace(regexp_replace(@tz, '^.*/', ''), '_', ' ') || ')' AS label,\n  to_str(greatest(0, @target::long - @live_clock::long)::timestamp, 'HH:mm:ss') AS value,\n  CASE WHEN @live_clock >= @target THEN 'Happy New Year! 🎆' ELSE 'until the bells ring' END AS caption",
+                  "name": "Countdown",
+                  "paneView": "result",
+                  "mode": "draw",
+                  "chartConfig": {
+                    "queries": [],
+                    "fitXAxisToData": false,
+                    "visual": {
+                      "type": "stat",
+                      "columns": {
+                        "value": "value",
+                        "label": "label",
+                        "caption": "caption"
+                      },
+                      "animateDigits": true
+                    }
+                  },
+                  "autoRefresh": "250ms",
+                  "bottomHeight": 130,
+                  "bottomResized": true,
+                  "result": 0,
+                  "lastRunStatus": 0,
+                  "lastRunError": 0,
+                  "formats": [
+                    {
+                      "column": "value",
+                      "kind": "text",
+                      "baseTone": "amber"
+                    }
+                  ]
+                },
+                {
+                  "id": "f82b84ad-9498-4047-ae05-fb7a909ec750",
+                  "position": 2,
+                  "value": "DECLARE @live_clock := CASE WHEN @replay THEN dateadd('s', ((now()::long / 1000000) % 3600)::int, @simulated_now) ELSE @simulated_now END\nSELECT '2026 done' AS label,\n  CASE WHEN @live_clock >= @target THEN 1.0\n       ELSE floor(1000 * (@live_clock::long - dateadd('y', -1, @target)::long) / (@target::long - dateadd('y', -1, @target)::long)::double) / 1000.0\n  END AS value",
+                  "name": "2026 progress",
+                  "paneView": "result",
+                  "mode": "draw",
+                  "chartConfig": {
+                    "queries": [],
+                    "fitXAxisToData": false,
+                    "visual": {
+                      "type": "gauge",
+                      "columns": {
+                        "value": "value",
+                        "label": "label"
+                      },
+                      "min": 0,
+                      "max": 1,
+                      "baseColor": "green"
+                    }
+                  },
+                  "autoRefresh": "1s",
+                  "bottomHeight": 130,
+                  "bottomResized": true,
+                  "result": 0,
+                  "lastRunStatus": 0,
+                  "lastRunError": 0,
+                  "formats": [
+                    {
+                      "column": "value",
+                      "kind": "percent",
+                      "decimals": 1,
+                      "thresholds": [
+                        {
+                          "value": 0.99,
+                          "tone": "red"
+                        }
+                      ],
+                      "baseTone": "green"
+                    }
+                  ]
+                },
+                {
+                  "id": "b4d3ba2a-a5db-47a9-b5f2-8c945713862f",
+                  "position": 3,
+                  "value": "SELECT ts, first(price) AS open, max(price) AS high, min(price) AS low, last(price) AS close\nFROM nye_trades\nWHERE symbol = 'EURUSD' AND ts IN '2026-12-31T23'\n  AND ts < dateadd('s', (@playhead * 3600)::int, '2026-12-31T23:00:00.000000Z'::timestamp)\nSAMPLE BY 1m;\nWITH p AS (\n  SELECT (x - 1) / 34 AS b, (x - 1) % 34 AS j, rnd_double() AS jit FROM long_sequence(306)\n), c AS (\n  SELECT b, j,\n    CASE b WHEN 0 THEN 300 WHEN 1 THEN 900 WHEN 2 THEN 1500 WHEN 3 THEN 2040 WHEN 4 THEN 2640 WHEN 5 THEN 3180 WHEN 6 THEN 3330 WHEN 7 THEN 3470 ELSE 3510 END AS cs,\n    CASE b WHEN 8 THEN 3600 WHEN 0 THEN 300 WHEN 1 THEN 900 WHEN 2 THEN 1500 WHEN 3 THEN 2040 WHEN 4 THEN 2640 WHEN 5 THEN 3180 WHEN 6 THEN 3330 ELSE 3470 END AS cx,\n    CASE b WHEN 0 THEN 1.2035 WHEN 1 THEN 1.2062 WHEN 2 THEN 1.2030 WHEN 3 THEN 1.2070 WHEN 4 THEN 1.2052 WHEN 5 THEN 1.2080 WHEN 6 THEN 1.2058 WHEN 7 THEN 1.2085 ELSE 1.2060 END AS cp,\n    CASE WHEN j < 16 THEN 2 * pi() * j / 16 WHEN j < 28 THEN 2 * pi() * (j - 16) / 12 + 0.26 ELSE 2 * pi() * (j - 28) / 6 + 0.5 END AS ang,\n    CASE WHEN j < 16 THEN 1.0 WHEN j < 28 THEN 0.62 ELSE 0.28 END * (0.85 + 0.3 * jit) AS r0\n  FROM p\n), a AS (\n  SELECT b, cx, cp, ang, r0 * least(1.0, (@playhead * 3600 - cs) / 90.0) AS r FROM c WHERE @playhead * 3600 >= cs\n)\nSELECT dateadd('s', (cx + cos(ang) * r * 100)::int, '2026-12-31T23:00:00.000000Z'::timestamp) AS ts,\n  round(cp + sin(ang) * r * 0.0011, 6) AS y,\n  b % 3 AS c\nFROM a ORDER BY ts;\nSELECT '2027-01-01T00:00:00.000000Z'::timestamp AS ts,\n  CASE WHEN x = 1 THEN 1.1975 ELSE 1.1975 + @playhead * 0.0085 END AS fuse\nFROM long_sequence(2)",
+                  "name": "Counting down the last hour of 2026",
+                  "paneView": "result",
+                  "mode": "draw",
+                  "chartConfig": {
+                    "queries": [],
+                    "fitXAxisToData": false,
+                    "custom": {
+                      "option": {
+                        "title": {
+                          "text": "Happy New Year 2027!",
+                          "subtext": "from everyone at QuestDB",
+                          "left": "4%",
+                          "top": "6%"
+                        },
+                        "tooltip": {
+                          "show": false
+                        },
+                        "dataset": [
+                          {
+                            "id": "fw0",
+                            "fromDatasetId": "q1",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "c",
+                                "=": 0
+                              }
+                            }
+                          },
+                          {
+                            "id": "fw1",
+                            "fromDatasetId": "q1",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "c",
+                                "=": 1
+                              }
+                            }
+                          },
+                          {
+                            "id": "fw2",
+                            "fromDatasetId": "q1",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "c",
+                                "=": 2
+                              }
+                            }
+                          }
+                        ],
+                        "xAxis": {
+                          "type": "time",
+                          "min": "2026-12-31T23:00:00Z",
+                          "max": "2027-01-01T00:03:00Z"
+                        },
+                        "yAxis": {
+                          "min": 1.1975,
+                          "max": 1.2095,
+                          "axisLabel": {
+                            "show": false
+                          },
+                          "splitLine": {
+                            "show": false
+                          }
+                        },
+                        "series": [
+                          {
+                            "type": "candlestick",
+                            "name": "Candles",
+                            "datasetId": "q0",
+                            "encode": {
+                              "x": "ts",
+                              "y": [
+                                "open",
+                                "close",
+                                "low",
+                                "high"
+                              ]
+                            },
+                            "itemStyle": {
+                              "color": "$green",
+                              "color0": "$red",
+                              "borderColor": "$green",
+                              "borderColor0": "$red"
+                            }
+                          },
+                          {
+                            "type": "scatter",
+                            "name": "Red",
+                            "datasetId": "fw0",
+                            "encode": {
+                              "x": "ts",
+                              "y": "y"
+                            },
+                            "symbolSize": 6,
+                            "itemStyle": {
+                              "color": "$red"
+                            }
+                          },
+                          {
+                            "type": "scatter",
+                            "name": "Green",
+                            "datasetId": "fw1",
+                            "encode": {
+                              "x": "ts",
+                              "y": "y"
+                            },
+                            "symbolSize": 6,
+                            "itemStyle": {
+                              "color": "$green"
+                            }
+                          },
+                          {
+                            "type": "scatter",
+                            "name": "Gold",
+                            "datasetId": "fw2",
+                            "encode": {
+                              "x": "ts",
+                              "y": "y"
+                            },
+                            "symbolSize": 6,
+                            "itemStyle": {
+                              "color": "$amber"
+                            }
+                          },
+                          {
+                            "type": "line",
+                            "name": "2027",
+                            "datasetId": "q2",
+                            "encode": {
+                              "x": "ts",
+                              "y": "fuse"
+                            },
+                            "symbol": "none",
+                            "lineStyle": {
+                              "color": "$amber",
+                              "type": "dashed",
+                              "width": 2
+                            },
+                            "z": 4
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "autoRefresh": "50ms",
+                  "bottomHeight": 440,
+                  "bottomResized": true,
+                  "result": 0,
+                  "lastRunStatus": 0,
+                  "lastRunError": 0
+                },
+                {
+                  "id": "5bd8f0cb-dd49-4eed-863e-b09d757330c2",
+                  "position": 4,
+                  "value": "WITH book AS (\n  SELECT bids, asks FROM nye_market_data WHERE symbol = 'EURUSD' LATEST ON ts PARTITION BY symbol\n), lv AS (\n  SELECT u.lvl, u.bid, u.ask\n  FROM book b, UNNEST(array_cum_sum(b.bids[2]), array_cum_sum(b.asks[2])) WITH ORDINALITY u(bid, ask, lvl)\n)\nSELECT '★' AS level, 0 AS ord, NULL::double AS bid_depth, NULL::double AS ask_depth, NULL::double AS trunk_l, NULL::double AS trunk_r FROM long_sequence(1)\nUNION ALL\nSELECT 'L' || lvl, lvl, round(-bid / 1e6, 2), round(ask / 1e6, 2), NULL, NULL FROM lv\nUNION ALL\nSELECT ' ', 11, NULL, NULL, -0.45, 0.45 FROM long_sequence(1)\nUNION ALL\nSELECT '  ', 12, NULL, NULL, -0.45, 0.45 FROM long_sequence(1)\nORDER BY ord;\nWITH book AS (\n  SELECT bids, asks FROM nye_market_data WHERE symbol = 'EURUSD' LATEST ON ts PARTITION BY symbol\n), lv AS (\n  SELECT u.lvl, u.bid, u.ask\n  FROM book b, UNNEST(array_cum_sum(b.bids[2]), array_cum_sum(b.asks[2])) WITH ORDINALITY u(bid, ask, lvl)\n)\nSELECT 'L' || lvl AS level, round((-bid + rnd_double() * (bid + ask)) * 0.85 / 1e6, 2) AS x, rnd_int(0, 2, 0) AS c\nFROM lv CROSS JOIN long_sequence(3)\nWHERE lvl >= 2",
+                  "name": "Order book tree: cumulative depth, 10 levels a side",
+                  "paneView": "result",
+                  "mode": "draw",
+                  "chartConfig": {
+                    "queries": [],
+                    "fitXAxisToData": false,
+                    "custom": {
+                      "option": {
+                        "tooltip": {
+                          "show": false
+                        },
+                        "xAxis": {
+                          "type": "value",
+                          "min": -4.6,
+                          "max": 4.6,
+                          "name": "bids ←   → asks",
+                          "nameLocation": "middle",
+                          "axisLabel": {
+                            "show": false
+                          },
+                          "splitLine": {
+                            "show": false
+                          }
+                        },
+                        "yAxis": {
+                          "type": "category",
+                          "inverse": true,
+                          "axisLabel": {
+                            "show": false
+                          },
+                          "axisTick": {
+                            "show": false
+                          },
+                          "axisLine": {
+                            "show": false
+                          }
+                        },
+                        "visualMap": {
+                          "show": false,
+                          "seriesIndex": 4,
+                          "dimension": "c",
+                          "type": "piecewise",
+                          "pieces": [
+                            {
+                              "value": 0,
+                              "color": "$red"
+                            },
+                            {
+                              "value": 1,
+                              "color": "$amber"
+                            },
+                            {
+                              "value": 2,
+                              "color": "$blue"
+                            }
+                          ]
+                        },
+                        "series": [
+                          {
+                            "type": "bar",
+                            "name": "Bid depth",
+                            "datasetId": "q0",
+                            "stack": "tree",
+                            "barCategoryGap": "6%",
+                            "encode": {
+                              "y": "level",
+                              "x": "bid_depth"
+                            },
+                            "itemStyle": {
+                              "color": "$green"
+                            }
+                          },
+                          {
+                            "type": "bar",
+                            "name": "Ask depth",
+                            "datasetId": "q0",
+                            "stack": "tree",
+                            "encode": {
+                              "y": "level",
+                              "x": "ask_depth"
+                            },
+                            "itemStyle": {
+                              "color": "$green:0.8"
+                            }
+                          },
+                          {
+                            "type": "bar",
+                            "name": "Trunk",
+                            "datasetId": "q0",
+                            "stack": "tree",
+                            "encode": {
+                              "y": "level",
+                              "x": "trunk_l"
+                            },
+                            "itemStyle": {
+                              "color": "$orange"
+                            }
+                          },
+                          {
+                            "type": "bar",
+                            "name": "Trunk",
+                            "datasetId": "q0",
+                            "stack": "tree",
+                            "encode": {
+                              "y": "level",
+                              "x": "trunk_r"
+                            },
+                            "itemStyle": {
+                              "color": "$orange"
+                            }
+                          },
+                          {
+                            "type": "scatter",
+                            "name": "Ornament",
+                            "datasetId": "q1",
+                            "encode": {
+                              "y": "level",
+                              "x": "x"
+                            },
+                            "symbolSize": 15,
+                            "z": 5
+                          },
+                          {
+                            "type": "scatter",
+                            "name": "Star",
+                            "data": [
+                              [
+                                0,
+                                "★"
+                              ]
+                            ],
+                            "symbol": "path://M50,0L61,35L98,35L68,57L79,91L50,70L21,91L32,57L2,35L39,35Z",
+                            "symbolSize": 34,
+                            "itemStyle": {
+                              "color": "$amber"
+                            },
+                            "z": 6
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "autoRefresh": "500ms",
+                  "bottomHeight": 440,
+                  "bottomResized": true,
+                  "result": 0,
+                  "lastRunStatus": 0,
+                  "lastRunError": 0
+                },
+                {
+                  "id": "242991b8-d4b3-4e24-b28f-4acc3b5064b5",
+                  "position": 5,
+                  "value": "WITH d AS (\n  SELECT dateadd('d', (x - 1)::int, '2026-01-01T00:00:00.000000Z'::timestamp) AS day, (x + 3) / 7 AS col, (x + 3) % 7 AS dow\n  FROM long_sequence(365)\n), b AS (\n  SELECT day, col, dow, CASE dow\n    WHEN 0 THEN '.###....###....###...#####' WHEN 1 THEN '#...#..#...#..#...#......#'\n    WHEN 2 THEN '....#..#...#......#.....#.' WHEN 3 THEN '...#...#...#.....#.....#..'\n    WHEN 4 THEN '..#....#...#....#.....#...' WHEN 5 THEN '.#.....#...#...#......#...'\n    ELSE '#####...###...#####...#...' END AS bits\n  FROM d\n)\nSELECT day, CASE WHEN col BETWEEN 13 AND 38 AND substring(bits, (col - 12)::int, 1) = '#' THEN 1.0 ELSE round(0.5 * rnd_double(), 2) END AS glow\nFROM b ORDER BY day",
+                  "name": "2026, one cell per day",
+                  "paneView": "result",
+                  "mode": "draw",
+                  "chartConfig": {
+                    "queries": [],
+                    "fitXAxisToData": false,
+                    "custom": {
+                      "option": {
+                        "tooltip": {
+                          "show": false
+                        },
+                        "visualMap": {
+                          "show": false,
+                          "type": "continuous",
+                          "dimension": "glow",
+                          "min": 0,
+                          "max": 1,
+                          "inRange": {
+                            "color": [
+                              "$green:0.06",
+                              "$green:0.35",
+                              "$red"
+                            ]
+                          }
+                        },
+                        "calendar": {
+                          "range": "2026",
+                          "cellSize": [
+                            "auto",
+                            20
+                          ],
+                          "splitLine": {
+                            "show": false
+                          },
+                          "yearLabel": {
+                            "show": false
+                          }
+                        },
+                        "series": [
+                          {
+                            "type": "heatmap",
+                            "name": "2027",
+                            "coordinateSystem": "calendar",
+                            "datasetId": "q0",
+                            "encode": {
+                              "time": "day",
+                              "value": "glow"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "autoRefresh": "2s",
+                  "bottomHeight": 260,
+                  "bottomResized": true,
+                  "result": 0,
+                  "lastRunStatus": 0,
+                  "lastRunError": 0
+                },
+                {
+                  "id": "09cb8e0b-fbac-4d48-b56e-da00af408fb5",
+                  "position": 6,
+                  "value": "DECLARE\n  @live_clock := CASE WHEN @replay THEN dateadd('s', ((now()::long / 1000000) % 3600)::int, @simulated_now) ELSE @simulated_now END,\n  @wave_start := to_utc('2027-01-01T00:00:00', 'Pacific/Kiritimati'),\n  @wave := CASE WHEN @replay THEN least(1.0, (now()::long % 35000000) / 30000000.0) ELSE 1.0 END,\n  @map_clock := dateadd('s', (@wave * (@live_clock::long - @wave_start::long) / 1000000)::int, @wave_start)\nSELECT city, lat, lon,\n  CASE WHEN city IN ('Melbourne', 'Adelaide', 'Port Moresby', 'Seoul', 'Nuku''alofa') THEN '' ELSE city END AS name,\n  CASE WHEN @map_clock >= to_utc('2027-01-01T00:00:00', tz) THEN 1 ELSE 0 END AS in_2027\nFROM nye_cities",
+                  "name": "Who has rung in 2027? Cities light up at local midnight",
+                  "paneView": "result",
+                  "mode": "draw",
+                  "chartConfig": {
+                    "queries": [],
+                    "fitXAxisToData": false,
+                    "custom": {
+                      "option": {
+                        "tooltip": {
+                          "show": false
+                        },
+                        "dataset": [
+                          {
+                            "id": "done",
+                            "fromDatasetId": "q0",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "in_2027",
+                                "=": 1
+                              }
+                            }
+                          },
+                          {
+                            "id": "todo",
+                            "fromDatasetId": "q0",
+                            "transform": {
+                              "type": "filter",
+                              "config": {
+                                "dimension": "in_2027",
+                                "=": 0
+                              }
+                            }
+                          }
+                        ],
+                        "geo": {
+                          "map": "world",
+                          "roam": false,
+                          "silent": true,
+                          "itemStyle": {
+                            "areaColor": "$green:0.12",
+                            "borderColor": "$green:0.35"
+                          }
+                        },
+                        "series": [
+                          {
+                            "type": "scatter",
+                            "name": "Still in 2026",
+                            "coordinateSystem": "geo",
+                            "datasetId": "todo",
+                            "encode": {
+                              "lng": "lon",
+                              "lat": "lat"
+                            },
+                            "symbolSize": 7,
+                            "itemStyle": {
+                              "color": "$olive:0.55"
+                            }
+                          },
+                          {
+                            "type": "effectScatter",
+                            "name": "In 2027",
+                            "coordinateSystem": "geo",
+                            "datasetId": "done",
+                            "encode": {
+                              "lng": "lon",
+                              "lat": "lat"
+                            },
+                            "symbolSize": 11,
+                            "rippleEffect": {
+                              "scale": 4,
+                              "brushType": "stroke"
+                            },
+                            "itemStyle": {
+                              "color": "$red"
+                            },
+                            "label": {
+                              "show": true,
+                              "formatter": "{@name}",
+                              "position": "right"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "autoRefresh": "1s",
+                  "bottomHeight": 420,
+                  "bottomResized": true,
+                  "result": 0,
+                  "lastRunStatus": 0,
+                  "lastRunError": 0
+                },
+                {
+                  "id": "180e7d38-98e4-48de-8690-024e995672b5",
+                  "position": 7,
+                  "value": "SELECT CASE x WHEN 1 THEN 'Happy' WHEN 2 THEN 'New' WHEN 3 THEN 'Year' WHEN 4 THEN 'from' WHEN 5 THEN 'QuestDB' ELSE '2027' END AS word, 1 AS v\nFROM long_sequence(6)",
+                  "name": "Wreath",
+                  "paneView": "result",
+                  "mode": "draw",
+                  "chartConfig": {
+                    "queries": [],
+                    "fitXAxisToData": false,
+                    "custom": {
+                      "option": {
+                        "color": [
+                          "$green:0.45",
+                          "$red:0.45",
+                          "$green:0.45",
+                          "$amber:0.5",
+                          "$green:0.45",
+                          "$red:0.45"
+                        ],
+                        "tooltip": {
+                          "show": false
+                        },
+                        "series": [
+                          {
+                            "type": "pie",
+                            "radius": [
+                              "50%",
+                              "85%"
+                            ],
+                            "startAngle": 90,
+                            "itemStyle": {
+                              "borderWidth": 3
+                            },
+                            "label": {
+                              "position": "inside",
+                              "formatter": "{b}",
+                              "fontWeight": "bold"
+                            },
+                            "data": {
+                              "$rows": {
+                                "query": 0,
+                                "shape": "items",
+                                "name": "word",
+                                "value": "v"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "autoRefresh": false,
+                  "bottomHeight": 420,
+                  "bottomResized": true,
+                  "result": 0,
+                  "lastRunStatus": 0,
+                  "lastRunError": 0
+                }
+              ],
+              "focusedCellId": "8b0417f3-bae7-4f3d-a1be-e11ae95f502c",
+              "maximizedCellId": 0,
+              "settings": {
+                "layoutMode": "grid",
+                "layout": [
+                  {
+                    "i": "8b0417f3-bae7-4f3d-a1be-e11ae95f502c",
+                    "x": 0,
+                    "y": 0,
+                    "w": 8,
+                    "h": 7
+                  },
+                  {
+                    "i": "976f6690-9cf0-477b-8b25-4073cd7be9c9",
+                    "x": 8,
+                    "y": 0,
+                    "w": 2,
+                    "h": 7
+                  },
+                  {
+                    "i": "f82b84ad-9498-4047-ae05-fb7a909ec750",
+                    "x": 10,
+                    "y": 0,
+                    "w": 2,
+                    "h": 7
+                  },
+                  {
+                    "i": "b4d3ba2a-a5db-47a9-b5f2-8c945713862f",
+                    "x": 0,
+                    "y": 1,
+                    "w": 8,
+                    "h": 18
+                  },
+                  {
+                    "i": "5bd8f0cb-dd49-4eed-863e-b09d757330c2",
+                    "x": 8,
+                    "y": 1,
+                    "w": 4,
+                    "h": 18
+                  },
+                  {
+                    "i": "242991b8-d4b3-4e24-b28f-4acc3b5064b5",
+                    "x": 0,
+                    "y": 2,
+                    "w": 12,
+                    "h": 11
+                  },
+                  {
+                    "i": "09cb8e0b-fbac-4d48-b56e-da00af408fb5",
+                    "x": 0,
+                    "y": 3,
+                    "w": 8,
+                    "h": 17
+                  },
+                  {
+                    "i": "180e7d38-98e4-48de-8690-024e995672b5",
+                    "x": 8,
+                    "y": 3,
+                    "w": 4,
+                    "h": 17
+                  }
+                ],
+                "variables": [
+                  {
+                    "name": "tz",
+                    "value": "'Europe/Madrid'"
+                  },
+                  {
+                    "name": "target",
+                    "value": "to_utc('2027-01-01T00:00:00', @tz)"
+                  },
+                  {
+                    "name": "simulated_now",
+                    "value": "to_utc('2026-12-31T16:00:00', @tz)"
+                  },
+                  {
+                    "name": "replay",
+                    "value": "true"
+                  },
+                  {
+                    "name": "replay_seconds",
+                    "value": "6"
+                  },
+                  {
+                    "name": "playhead",
+                    "value": "CASE WHEN @replay THEN least(1.0, (now()::long % ((@replay_seconds + 5) * 1000000)) / (@replay_seconds * 1000000.0)) ELSE 1.0 END"
+                  },
+                  {
+                    "name": "clock",
+                    "value": "CASE WHEN @replay THEN dateadd('s', (@playhead * 3600 - 3600)::int, @target) ELSE @simulated_now END"
+                  }
+                ],
+                "autoRefreshDefault": "2s"
+              }
+            },
+            "position": 0,
+            "archived": 0,
+            "archivedAt": 0,
+            "isTemporary": 0,
+            "isPreviewBuffer": 0,
+            "previewContent": 0,
+            "id": 1,
+            "$types": {
+              "editorViewState": "undef",
+              "metricsViewState": "undef",
+              "notebookViewState.cells": "arrayNonindexKeys",
+              "notebookViewState.maximizedCellId": "undef",
+              "notebookViewState.settings.layout": "arrayNonindexKeys",
+              "notebookViewState.settings.variables": "arrayNonindexKeys",
+              "archived": "undef",
+              "archivedAt": "undef",
+              "isTemporary": "undef",
+              "isPreviewBuffer": "undef",
+              "previewContent": "undef",
+              "notebookViewState.cells.0.chartConfig.queries": "arrayNonindexKeys",
+              "notebookViewState.cells.0.result": "undef",
+              "notebookViewState.cells.0.lastRunStatus": "undef",
+              "notebookViewState.cells.0.lastRunError": "undef",
+              "notebookViewState.cells.1.formats": "arrayNonindexKeys",
+              "notebookViewState.cells.1.chartConfig.queries": "arrayNonindexKeys",
+              "notebookViewState.cells.1.result": "undef",
+              "notebookViewState.cells.1.lastRunStatus": "undef",
+              "notebookViewState.cells.1.lastRunError": "undef",
+              "notebookViewState.cells.2.formats": "arrayNonindexKeys",
+              "notebookViewState.cells.2.chartConfig.queries": "arrayNonindexKeys",
+              "notebookViewState.cells.2.result": "undef",
+              "notebookViewState.cells.2.lastRunStatus": "undef",
+              "notebookViewState.cells.2.lastRunError": "undef",
+              "notebookViewState.cells.3.chartConfig.queries": "arrayNonindexKeys",
+              "notebookViewState.cells.3.result": "undef",
+              "notebookViewState.cells.3.lastRunStatus": "undef",
+              "notebookViewState.cells.3.lastRunError": "undef",
+              "notebookViewState.cells.4.chartConfig.queries": "arrayNonindexKeys",
+              "notebookViewState.cells.4.result": "undef",
+              "notebookViewState.cells.4.lastRunStatus": "undef",
+              "notebookViewState.cells.4.lastRunError": "undef",
+              "notebookViewState.cells.5.chartConfig.queries": "arrayNonindexKeys",
+              "notebookViewState.cells.5.result": "undef",
+              "notebookViewState.cells.5.lastRunStatus": "undef",
+              "notebookViewState.cells.5.lastRunError": "undef",
+              "notebookViewState.cells.6.chartConfig.queries": "arrayNonindexKeys",
+              "notebookViewState.cells.6.result": "undef",
+              "notebookViewState.cells.6.lastRunStatus": "undef",
+              "notebookViewState.cells.6.lastRunError": "undef",
+              "notebookViewState.cells.7.chartConfig.queries": "arrayNonindexKeys",
+              "notebookViewState.cells.7.result": "undef",
+              "notebookViewState.cells.7.lastRunStatus": "undef",
+              "notebookViewState.cells.7.lastRunError": "undef"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
