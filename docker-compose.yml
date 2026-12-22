@@ -1,0 +1,13 @@
+services:
+  questdb:
+    image: questdb/questdb:10.4.0
+    container_name: questdb-xmas
+    ports:
+      - "9000:9000"   # Web Console and REST API
+      - "8812:8812"   # PostgreSQL wire protocol
+      - "9009:9009"   # InfluxDB line protocol
+    volumes:
+      - questdb-xmas-data:/var/lib/questdb
+
+volumes:
+  questdb-xmas-data:
