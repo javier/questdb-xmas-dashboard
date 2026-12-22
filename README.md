@@ -88,7 +88,10 @@ in the page, with no screen recorder, video editor or post-processing.
    instance through React's internal state (`__reactFiber$...` on the chart's
    DOM node).
 2. **Redraw the dashboard on a hidden canvas.** Every frame paints the full
-   dashboard (2063x1568) onto a 1576x1200 canvas. Panel backgrounds, titles and
+   dashboard onto a smaller output canvas with the same proportions, so there
+   are no side bars. The sizes depend on your screen and window: in this take
+   the dashboard measured 2063x1568 and the output was 1576x1200, with the
+   close-up scale tuned to match. Panel backgrounds, titles and
    icons come from the DOM, read once. The countdown text is read live from the
    DOM. Charts in the wide shot are copied from the on-screen canvases; for
    close-ups they are re-rendered at 1.75x so they stay sharp when zoomed:
